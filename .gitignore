@@ -1,0 +1,18 @@
+# Local mitmproxy installs
+.local-mitmproxy/
+.venv-mitmproxy/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Java / Maven build output
+backend/target/
+
+# Test output
+backend/testing/reports/
+
+# Editor / OS files
+.idea/
+.vscode/
+.DS_Store

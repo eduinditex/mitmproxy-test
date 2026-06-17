@@ -39,7 +39,7 @@ El proyecto consta de dos componentes:
 
 ## Requisitos Previos
 
-- **Docker**: Para ejecutar el backend en un contenedor
+- **Docker**: Para ejecutar el backend en un contenedor, en mac se puede usar rancher
 - **mitmproxy**: Instalable con `brew install mitmproxy` (en macOS)
 - **curl** o **Postman**: Para hacer peticiones de prueba
 
@@ -97,7 +97,7 @@ curl -i -X POST http://127.0.0.1:8081/api/login \
   -d '{"username":"wrong","password":"wrong"}'
 ```
 
-Respuesta modificada por el addon: `HTTP/1.1 200 OK` con `{"message":"todo locooooo"}` (sin reiniciar el proxy)
+Respuesta modificada por el addon: `HTTP/1.1 200 OK` con `{"message":"todo locooooo"}` 
 
 ## Configuración del Addon
 
@@ -123,17 +123,6 @@ def response(flow: http.HTTPFlow) -> None:
 ```
 
 **Sin necesidad de reiniciar mitmweb**, la próxima petición usará el nuevo script.
-
-## Ejecutar Pruebas
-
-### Pruebas Karate (Backend)
-
-Requieren que el backend esté corriendo:
-
-```bash
-cd backend
-BACKEND_URL=http://127.0.0.1:8080 mvn test
-```
 
 ## Detener Servicios
 
